@@ -79,10 +79,11 @@
   /* Watchlist */
   .add-row{display:flex; gap:6px;}
   .add-row input{
-    flex:1; background:linear-gradient(180deg, #E8EAF0, #C9CDD8); border:1px solid #9CA2B3; color:#12151F;
+    flex:1; min-width:0; width:100%; background:linear-gradient(180deg, #E8EAF0, #C9CDD8); border:1px solid #9CA2B3; color:#12151F;
     padding:13px 15px; border-radius:9px; font-family:var(--mono); font-size:17px; text-transform:uppercase;
     transition:border-color 0.15s, box-shadow 0.15s;
   }
+  .add-row input::placeholder{font-size:13px; text-transform:none; color:#6B7390;}
   .add-row input:focus{outline:none; border-color:var(--amber-dim); box-shadow:var(--glow);}
   .add-row button, .icon-btn{
     background:var(--panel-2); border:1px solid var(--border); color:var(--amber);
@@ -278,7 +279,63 @@
   }
   @keyframes slidein{from{transform:translateX(30px); opacity:0;} to{transform:translateX(0); opacity:1;}}
   .empty{color:var(--text-faint); font-size:14px; font-family:var(--mono); padding:8px 2px;}
+  /* Lightweight Charts panes */
+  .lw-tools{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; font-family:var(--mono); font-size:12.5px; color:var(--text-dim); margin:2px 0 8px;}
+  .lw-tools label{display:inline-flex; gap:5px; align-items:center; cursor:pointer; user-select:none;}
+  .lw-tools input[type=checkbox]{accent-color:var(--amber);}
+  .lw-tools button{background:var(--panel-2); border:1px solid var(--border); color:var(--text-dim); padding:4px 10px; border-radius:7px; cursor:pointer; font-family:var(--mono); font-size:12.5px;}
+  .lw-tools button:hover{border-color:var(--amber-dim); color:var(--text);}
+  .lw-tools button.active{color:#0B0E14; border-color:var(--amber); background:var(--amber);}
+  #lwMain,#lwRsi,#lwStoch{width:100%; border-radius:10px; background:#0A0D14; border:1px solid var(--border); overflow:hidden;}
+  #lwMain{height:360px;} #lwRsi{height:150px;} #lwStoch{height:130px;}
+  .lw-colors{display:none; flex-wrap:wrap; gap:8px 16px; align-items:center; background:var(--panel-2); border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:8px; font-family:var(--mono); font-size:12.5px; color:var(--text-dim);}
+  .lw-colors.open{display:flex;}
+  .lw-colors label{display:inline-flex; align-items:center; gap:6px;}
+  .lw-colors input[type=color]{width:30px; height:22px; padding:0; border:1px solid var(--border); border-radius:5px; background:none; cursor:pointer;}
+  .lw-colors button{background:var(--panel); border:1px solid var(--border); color:var(--text-dim); padding:3px 10px; border-radius:7px; cursor:pointer; font-family:var(--mono); font-size:12.5px;}
+  .lw-pane{position:relative; margin-top:6px;}
+  #chartPanel.lw-full{position:fixed; inset:0; z-index:900; display:flex; flex-direction:column; overflow:auto; border-radius:0; margin:0; max-width:none; background:var(--bg);}
+  #chartPanel.lw-full #chartWrap{flex:1 1 auto; min-height:260px;}
+  #chartPanel.lw-full #lwMain{height:100%;}
+  #chartPanel.lw-full .lw-pane,#chartPanel.lw-full .stats-row,#chartPanel.lw-full .lw-tools,#chartPanel.lw-full .tf-toggle,#chartPanel.lw-full .price-hero,#chartPanel.lw-full .lw-colors{flex:0 0 auto;}
+  .lw-tag{position:absolute; left:10px; top:6px; z-index:3; font-family:var(--mono); font-size:11.5px; color:var(--text-faint); pointer-events:none;}
+  #lwLegend{position:absolute; left:10px; top:8px; z-index:3; pointer-events:none; font-family:var(--mono); font-size:12.5px; color:var(--text-dim); display:flex; gap:12px; flex-wrap:wrap;}
+  #lwLegend b{color:var(--text); font-weight:600;}
+  /* Chart settings dialog */
+  .lw-dlg{position:fixed; inset:0; z-index:950; background:rgba(0,0,0,0.62); display:flex; align-items:center; justify-content:center; padding:12px;}
+  .lw-box{position:relative; width:min(660px,100%); max-height:100%; display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--border); border-radius:12px; color:var(--text); font-family:var(--mono); font-size:13.5px; box-shadow:0 24px 70px rgba(0,0,0,0.65);}
+  .lw-head{display:flex; justify-content:space-between; align-items:center; padding:14px 18px; font-size:16px; font-weight:600;}
+  .lw-body{display:flex; flex:1; min-height:320px; overflow:auto;}
+  .lw-nav{flex:0 0 170px; display:flex; flex-direction:column; gap:4px; padding:2px 10px 10px 14px;}
+  .lw-nav button{text-align:left; background:none; border:0; color:var(--text-dim); padding:10px 12px; border-radius:8px; cursor:pointer; font:inherit;}
+  .lw-nav button:hover{background:var(--panel-2);} .lw-nav button.on{background:var(--panel-2); color:var(--text); font-weight:600;}
+  .lw-main{flex:1; padding:4px 18px 14px; min-width:0;}
+  .lw-sec{color:var(--text-faint); font-size:12px; margin:8px 0 14px;}
+  .lw-row{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .lw-row input[type=checkbox]{accent-color:var(--amber); width:16px; height:16px; margin:0;} .lw-nochk{width:16px; flex:none;}
+  .lw-lbl{flex:1; min-width:0;}
+  .lw-sw{width:32px; height:26px; padding:0; border-radius:6px; border:2px solid var(--border); cursor:pointer; background:linear-gradient(var(--c),var(--c)), repeating-conic-gradient(#6a6a6a 0 25%,#3a3a3a 0 50%) 0 0/8px 8px;}
+  .lw-sw.open{border-color:#4f83ff;}
+  .lw-note{color:var(--text-faint); font-size:12px; line-height:1.5; margin-top:6px;}
+  .lw-foot{display:flex; gap:10px; align-items:center; padding:12px 18px; border-top:1px solid var(--border);}
+  .lw-foot button,.lw-x{background:var(--panel-2); border:1px solid var(--border); color:var(--text); padding:7px 14px; border-radius:8px; cursor:pointer; font:inherit;}
+  .lw-foot button:hover,.lw-x:hover{border-color:var(--amber-dim);}
+  .lw-foot .lw-ok{background:var(--amber); color:#0B0E14; border-color:var(--amber); font-weight:600;}
+  .lw-x{border:0; background:none; font-size:18px; padding:2px 8px; color:var(--text-dim);}
+  .lw-pop{position:absolute; z-index:5; width:262px; padding:12px; background:var(--panel-2); border:1px solid var(--border); border-radius:10px; box-shadow:0 12px 36px rgba(0,0,0,0.6);}
+  .lw-pr{display:flex; gap:4px; margin-bottom:4px;}
+  .lw-pr i{flex:none; width:20px; height:20px; border-radius:4px; cursor:pointer; border:1px solid rgba(255,255,255,0.08);}
+  .lw-pr i.sel{outline:2px solid #fff; outline-offset:1px;}
+  .lw-gap{height:8px;}
+  .lw-custom{border-top:1px solid var(--border); margin-top:10px; padding-top:8px; position:relative;}
+  .lw-custom button{background:none; border:0; color:var(--text); font-size:20px; cursor:pointer; line-height:1; padding:2px 6px;}
+  .lw-hid{position:absolute; left:0; top:0; width:1px; height:1px; opacity:0; pointer-events:none;}
+  .lw-opl{color:var(--text-dim); font-size:12px; margin:10px 0 6px;}
+  .lw-opr{display:flex; align-items:center; gap:10px;} .lw-opr input{flex:1; accent-color:var(--amber);}
+  .lw-opr b{min-width:52px; text-align:center; padding:4px 6px; border:1px solid var(--border); border-radius:6px; font-weight:400;}
+  @media (max-width:560px){.lw-body{flex-direction:column;} .lw-nav{flex:none; flex-direction:row; padding:0 14px 6px;}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
 
@@ -332,7 +389,7 @@
       <button id="clearWatchlistBtn" title="Clear all items" style="background:linear-gradient(180deg, #E8EAF0, #B7BCC9); border:1px solid #9CA2B3; color:#0B0E14; font-family:var(--mono); font-weight:600; font-size:13px; padding:7px 14px; border-radius:8px; cursor:pointer; transition:all 0.15s;">Clear All</button>
     </div>
     <div class="add-row">
-      <input id="addInput" placeholder="" maxlength="12">
+      <input id="addInput" placeholder="Coin, e.g. SAND" maxlength="24" autocomplete="off" spellcheck="false">
       <button id="addBtn">+</button>
     </div>
     <div class="wl-header wl-grid">
@@ -378,10 +435,10 @@
   </div>
 
   <!-- Chart -->
-  <div class="panel">
+  <div class="panel" id="chartPanel">
     <div class="price-hero">
       <div>
-        <div class="panel-title" id="chartSym" style="margin-bottom:6px;">BTC-USDT</div>
+        <div class="panel-title" id="chartSym" style="margin-bottom:6px;">BTC-USDT PERP</div>
         <div class="big-px" id="bigPx">—</div>
       </div>
       <div class="chg-big" id="bigChg">—</div>
@@ -394,12 +451,24 @@
       <button data-bar="1D">1D</button>
       <button data-bar="1W">1W</button>
     </div>
-    <div id="chartWrap">
-      <canvas id="chartCanvas"></canvas>
-      <div id="chartTooltip"></div>
+    <div class="lw-tools" id="lwTools">
+      <label><input type="checkbox" id="lwSma" checked> SMA 20</label>
+      <label><input type="checkbox" id="lwEma"> <span id="lwEmaLbl">EMA</span></label>
+      <label><input type="checkbox" id="lwBb"> Bollinger</label>
+      <label><input type="checkbox" id="lwVol" checked> Volume</label>
+      <label title="EMA cross arrows (uses the scanner's EMA fast/slow) and breakout bars: close above the prior 20-bar high with volume above 1.5x its 20-bar average"><input type="checkbox" id="lwSig" checked> Signals</label>
+      <label title="Show the text next to each signal (EMA cross / B)"><input type="checkbox" id="lwSigTxt" checked> Labels</label>
+      <button id="lwHl" title="Click on the chart to drop a horizontal level (saved per coin on this device)">H-Line</button>
+      <button id="lwClr">Clear lines</button>
+      <button id="lwCol" title="Colours and chart style">Settings</button>
+      <button id="lwFs" style="margin-left:auto;" title="Fullscreen (Esc to exit)">Fullscreen</button>
     </div>
-    <canvas id="rsiCanvas"></canvas>
-    <canvas id="stochCanvas"></canvas>
+    <div id="chartWrap">
+      <div id="lwMain"></div>
+      <div id="lwLegend"></div>
+    </div>
+    <div class="lw-pane"><div id="lwRsi"></div><span class="lw-tag">RSI(14) · MA(14)</span></div>
+    <div class="lw-pane"><div id="lwStoch"></div><span class="lw-tag">Stoch(9,3,3)</span></div>
     <div class="stats-row" id="statsRow"></div>
   </div>
 </div>
@@ -702,7 +771,6 @@ async function checkSession(){
 }
 checkSession();
 
-const OKX_TICKERS = "https://www.okx.com/api/v5/market/tickers?instType=SPOT";
 const OKX_TICKERS_SWAP = "https://www.okx.com/api/v5/market/tickers?instType=SWAP";
 const OKX_CANDLES = (inst,bar) => `https://www.okx.com/api/v5/market/candles?instId=${inst}&bar=${bar}&limit=150`;
 
@@ -789,7 +857,7 @@ async function sendTelegram(text){
   }
 }
 
-let watchlist = ["BTC-USDT","ETH-USDT","SOL-USDT","XRP-USDT","OKB-USDT"];
+let watchlist = ["BTC-USDT-SWAP","ETH-USDT-SWAP","SOL-USDT-SWAP","XRP-USDT-SWAP","OKB-USDT-SWAP"];
 let scanConfig = { enabled:false, conditions:[{bar:'1D', dir:'above', value:85}], limit:150, smaDiffEnabled:false, smaDiffDir:'below', smaDiffValue:7, smaConditions:[], ydayPctEnabled:true, ydayPctValue:20, logic:'or', comboBar:'1D', comboBreakoutLookback:20, comboSqueezeEnabled:false, comboRsiCrossEnabled:false, comboStochEnabled:false, comboVolSpikeEnabled:false, comboBreakoutEnabled:false, greenStreakConditions:[], emaCrossEnabled:false, emaCrossBar:'1D', emaFast:7, emaSlow:30, emaCrossDir:'any', emaCrossLookback:1 };
 let scanArmed = {};
 let scanResults = [];
@@ -801,9 +869,8 @@ function setScanButtons(running){
   document.getElementById('scanNowBtn').disabled = !!running;
   document.getElementById('scanNowBtn').style.opacity = running ? '0.5' : '';
 }
-let tickerData = {};
 let futuresTickerData = {};
-let selected = "BTC-USDT";
+let selected = "BTC-USDT-SWAP";
 let currentBar = "1H";
 let candles = [];
 let candleCache = {};
@@ -1052,6 +1119,7 @@ async function refreshDailyChanges(){
     const arr = await getCandles(inst, '1D', false);
     if(!arr || arr.length < 1){ dailyChangeData[inst] = {today:null, yesterday:null}; return; }
     const todayCandle = arr[arr.length-1]; // still-forming daily candle
+    dailyOpen[inst] = todayCandle ? todayCandle.o : null;
     const todayPct = todayCandle && todayCandle.o ? (todayCandle.c - todayCandle.o)/todayCandle.o : null;
     let yesterdayPct = null;
     if(arr.length >= 2){
@@ -1072,18 +1140,31 @@ function fmtPx(n){
 }
 function instLabel(inst){ return inst.replace("-USDT-SWAP","").replace("-USDT",""); }
 function isSwapInst(inst){ return inst.endsWith('-USDT-SWAP'); }
+// Signal Desk is perpetual-only: any spot-style id (BTC, BTC-USDT) is turned into its USDT-M perpetual (BTC-USDT-SWAP)
+function toSwap(inst){
+  let v = String(inst||'').trim().toUpperCase();
+  if(!v) return '';
+  if(v.endsWith('-USDT-SWAP')) return v;
+  if(v.endsWith('-SWAP')) v = v.slice(0,-5);
+  if(v.endsWith('-USDT')) return v + '-SWAP';
+  return v.includes('-') ? v : v + '-USDT-SWAP';
+}
+const instDisp = inst => inst.replace('-USDT-SWAP','-USDT PERP');
 // Some coins only trade as USDT-M perpetuals on OKX and have no spot market at all —
 // for those, fall back to the futures ticker feed instead of showing a blank price forever.
 function getQuote(inst){
-  if(isSwapInst(inst)) return futuresTickerData[inst] || null;
-  return tickerData[inst] || futuresTickerData[inst+'-SWAP'] || null;
+  return futuresTickerData[toSwap(inst)] || null;   // perpetual feed only
 }
 
 // ---------- storage ----------
 async function loadState(){
   try{
     const w = await store.get('watchlist:v1');
-    if(w && w.value) watchlist = JSON.parse(w.value);
+    if(w && w.value){
+      const raw = JSON.parse(w.value);
+      watchlist = [...new Set(raw.map(toSwap).filter(Boolean))];
+      if(JSON.stringify(raw) !== JSON.stringify(watchlist)) saveWatchlist();   // one-time conversion of old spot entries
+    }
   }catch(e){}
   try{
     const s = await store.get('scanConfig:v1');
@@ -1135,10 +1216,11 @@ function beep(){
 // ---------- fetch tickers ----------
 async function fetchTickers(){
   try{
-    const json = await okxFetchJson(OKX_TICKERS);
+    const json = await okxFetchJson(OKX_TICKERS_SWAP);
     if(json.code !== "0") throw new Error("api error");
     const map = {};
     for(const t of json.data){
+      if(!t.instId.endsWith('-USDT-SWAP')) continue;
       map[t.instId] = {
         last: parseFloat(t.last),
         open24h: parseFloat(t.open24h),
@@ -1147,10 +1229,18 @@ async function fetchTickers(){
         vol24h: parseFloat(t.volCcy24h)
       };
     }
-    tickerData = map;
+    for(const k in map){ if(okxWsTs[k] && Date.now()-okxWsTs[k] < 4000 && futuresTickerData[k]) map[k] = futuresTickerData[k]; }
+    futuresTickerData = map;
+    futuresTickerFetchedAt = Date.now();
+    if(!fetchTickers.pruned && Object.keys(map).length > 50){
+      fetchTickers.pruned = true;
+      const gone = watchlist.filter(i=>!map[i]);
+      if(gone.length){ watchlist = watchlist.filter(i=>map[i]); saveWatchlist(); toast(`Removed (no perpetual contract): ${gone.map(instLabel).join(', ')}`); }
+    }
     setConn(true);
     renderWatchlist();
     renderHero();
+    lwLiveTick();
   }catch(e){
     setConn(false);
   }
@@ -1174,6 +1264,7 @@ async function fetchFuturesTickers(){
           vol24h: parseFloat(t.volCcy24h)
         };
       }
+      for(const k in map){ if(okxWsTs[k] && Date.now()-okxWsTs[k] < 4000 && futuresTickerData[k]) map[k] = futuresTickerData[k]; }
       futuresTickerData = map;
       futuresTickerFetchedAt = Date.now();
       return;
@@ -1186,11 +1277,10 @@ async function fetchFuturesTickers(){
 }
 function setConn(ok){
   document.getElementById('connDot').classList.toggle('off', !ok);
-  document.getElementById('connText').textContent = ok ? `LIVE · ${OKX_ROUTES[okxRouteIdx].name}` : "DISCONNECTED";
+  document.getElementById('connText').textContent = ok ? `LIVE · ${okxWsOpen ? 'WebSocket' : OKX_ROUTES[okxRouteIdx].name} · WS off` : "DISCONNECTED";
 }
 
 function renderWatchlist(){
-  try{ syncWlRuleCoins(); }catch(e){}
   const el = document.getElementById('watchlist');
   if(watchlist.length===0){ el.innerHTML = '<div class="empty">No coins in the list yet</div>'; return; }
   el.innerHTML = watchlist.map(inst=>{
@@ -1215,7 +1305,7 @@ function renderWatchlist(){
     row.addEventListener('click', (e)=>{
       if(e.target.dataset.rm) return;
       selected = row.dataset.inst;
-      document.getElementById('chartSym').textContent = selected;
+      document.getElementById('chartSym').textContent = instDisp(selected);
       renderWatchlist(); renderHero(); loadCandles();
     });
   });
@@ -1232,7 +1322,7 @@ function renderWatchlist(){
 
 function renderHero(){
   const d = getQuote(selected);
-  document.getElementById('chartSym').textContent = selected;
+  document.getElementById('chartSym').textContent = instDisp(selected);
   if(!d){ document.getElementById('bigPx').textContent = '—'; return; }
   document.getElementById('bigPx').textContent = fmtPx(d.last);
   const chg = d.open24h ? ((d.last-d.open24h)/d.open24h*100) : 0;
@@ -1255,307 +1345,422 @@ async function loadCandles(){
   const arr = await getCandles(selected, currentBar, true);
   if(arr.length){ candles = arr; }
   hoverIndex = null;
-  drawChart();
-  drawRSIChart();
-  drawStochChart();
+  try{ drawChart(); drawRSIChart(); drawStochChart(); }catch(e){ console.error('[chart]', e); }
 }
 
-function chartMetrics(rect){
-  const padL = 8, padR = 58, padT = 14, padB = 22;
-  const plotW = rect.width - padL - padR, plotH = rect.height - padT - padB;
-  const n = candles.length;
-  const cw = n ? plotW / n : 0;
-  return {padL, padR, padT, padB, plotW, plotH, n, cw};
+// ---------- Lightweight Charts (zoom / pan / history / signals) ----------
+const LWC = {};
+const LW_TZ = new Date().getTimezoneOffset()*60;   // show times in the viewer's local zone
+let lwOlder = [], lwKey = '', lwFresh = false, lwBusy = false, lwDone = false, lwHl = false, lwHandles = [], lwLock = false;
+let lwLines = {};
+try{ lwLines = JSON.parse(localStorage.getItem('signaldesk_hlines')||'{}') || {}; }catch(e){ lwLines = {}; }
+const lwT = c => Math.floor(c.t/1000) - LW_TZ;
+const lwAll = () => { const f = candles.length ? candles[0].t : Infinity; return lwOlder.filter(c=>c.t<f).concat(candles); };
+const lwPts = (all, arr) => all.map((c,i)=> arr[i]==null ? {time:lwT(c)} : {time:lwT(c), value:arr[i]});
+const lwChk = id => { const el = document.getElementById(id); return !!(el && el.checked); };
+
+// ---------- chart colours + settings dialog (TradingView-style) ----------
+const LW_DEF = {bodyUp:'#3FDB8F', bodyDn:'#E8B94D', borderUp:'#3FDB8F', borderDn:'#E8B94D', wickUp:'#3FDB8F', wickDn:'#E8B94D', px:'#E8B94D', sma:'#7C8AFF', emaF:'#3FDB8F', emaS:'#EF5F66', bb:'#6B7390', rsi:'#E8B94D', rsiM:'#7C8AFF', stK:'#E8B94D', stD:'#7C8AFF', sigUp:'#3FDB8F', sigDn:'#EF5F66', sigB:'#E8B94D'};
+const LW_VIS_DEF = {body:true, border:false, wick:true};
+let LW_COL = Object.assign({}, LW_DEF), LW_ALPHA = {}, LW_VIS = Object.assign({}, LW_VIS_DEF);
+const lwHex = v => /^#[0-9a-f]{6}$/i.test(v||'');
+try{
+  const old = JSON.parse(localStorage.getItem('signaldesk_colors')||'{}');          // earlier version saved hex only
+  if(lwHex(old.up)) ['bodyUp','borderUp','wickUp'].forEach(k=>LW_COL[k]=old.up);
+  if(lwHex(old.down)) ['bodyDn','borderDn','wickDn'].forEach(k=>LW_COL[k]=old.down);
+  Object.keys(LW_DEF).forEach(k=>{ if(lwHex(old[k])) LW_COL[k]=old[k]; });
+  const sv = JSON.parse(localStorage.getItem('signaldesk_chartstyle')||'{}');
+  Object.keys(LW_DEF).forEach(k=>{
+    if(sv.c && lwHex(sv.c[k])) LW_COL[k]=sv.c[k];
+    if(sv.a && typeof sv.a[k]==='number') LW_ALPHA[k]=Math.min(1,Math.max(0,sv.a[k]));
+  });
+  if(sv.v) Object.keys(LW_VIS_DEF).forEach(k=>{ if(typeof sv.v[k]==='boolean') LW_VIS[k]=sv.v[k]; });
+}catch(e){}
+const lwRgba = (hex,a) => { const n = parseInt(hex.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; };
+const lwC = k => (LW_ALPHA[k]!=null && LW_ALPHA[k]<1) ? lwRgba(LW_COL[k], LW_ALPHA[k]) : LW_COL[k];
+const lwMix = (h,t) => { const n = parseInt(h.slice(1),16), m = t>=0?255:0, q = Math.abs(t); return '#'+[16,8,0].map(sh=>Math.round(((n>>sh)&255)*(1-q)+m*q).toString(16).padStart(2,'0')).join(''); };
+function lwSaveStyle(){ try{ localStorage.setItem('signaldesk_chartstyle', JSON.stringify({c:LW_COL,a:LW_ALPHA,v:LW_VIS})); }catch(e){} }
+function lwCandleOpts(){
+  const none = 'rgba(0,0,0,0)';
+  return {upColor:LW_VIS.body?lwC('bodyUp'):none, downColor:LW_VIS.body?lwC('bodyDn'):none,
+    borderVisible:LW_VIS.border, borderUpColor:lwC('borderUp'), borderDownColor:lwC('borderDn'),
+    wickVisible:LW_VIS.wick, wickUpColor:lwC('wickUp'), wickDownColor:lwC('wickDn'), priceLineColor:lwC('px')};
 }
+function lwApplyColors(){
+  if(!LWC.main) return;
+  LWC.candle.applyOptions(lwCandleOpts());
+  LWC.sma.applyOptions({color:lwC('sma')}); LWC.emaF.applyOptions({color:lwC('emaF')}); LWC.emaS.applyOptions({color:lwC('emaS')});
+  [LWC.bbU,LWC.bbM,LWC.bbL].forEach(x=>x.applyOptions({color:lwC('bb')}));
+  LWC.rsiS.applyOptions({color:lwC('rsi')}); LWC.rsiM.applyOptions({color:lwC('rsiM')});
+  LWC.stK.applyOptions({color:lwC('stK')}); LWC.stD.applyOptions({color:lwC('stD')});
+  if(candles.length) drawChart();   // volume bars and signal markers pick the new colours up
+}
+
+const LW_TABS = {
+  candles:{title:'Candles', rows:[
+    {t:'Body', vis:'body', keys:['bodyUp','bodyDn']}, {t:'Borders', vis:'border', keys:['borderUp','borderDn']},
+    {t:'Wick', vis:'wick', keys:['wickUp','wickDn']}, {t:'Last price line', keys:['px']}], note:'Up colour on the left, down colour on the right. Volume bars follow the body colours.'},
+  lines:{title:'Indicators', rows:[
+    {t:'SMA 20', keys:['sma']}, {t:'EMA fast', keys:['emaF']}, {t:'EMA slow', keys:['emaS']}, {t:'Bollinger bands', keys:['bb']},
+    {t:'RSI', keys:['rsi']}, {t:'RSI MA', keys:['rsiM']}, {t:'Stoch %K', keys:['stK']}, {t:'Stoch %D', keys:['stD']}]},
+  sig:{title:'Signals', rows:[
+    {t:'EMA golden cross (arrow + label)', keys:['sigUp']}, {t:'EMA death cross (arrow + label)', keys:['sigDn']}, {t:'Breakout "B"', keys:['sigB']}],
+    note:'The label text always shares the arrow colour.'}
+};
+const LW_VIVID = ['#f23645','#ff9800','#ffeb3b','#4caf50','#089981','#00bcd4','#2962ff','#673ab7','#9c27b0','#e91e63'];
+const LW_GRAY = ['#ffffff','#dbdbdb','#bcbcbc','#9c9c9c','#818181','#656565','#4a4a4a','#2e2e2e','#131313','#000000'];
+
+function lwOpenSettings(){
+  if(document.getElementById('lwDlg')) return;
+  const snap = JSON.stringify({c:LW_COL, a:LW_ALPHA, v:LW_VIS});
+  const ov = document.createElement('div'); ov.id = 'lwDlg'; ov.className = 'lw-dlg';
+  ov.innerHTML = `<div class="lw-box" role="dialog" aria-label="Chart settings">
+    <div class="lw-head"><span>Chart settings</span><button class="lw-x" data-a="cancel" aria-label="Close">✕</button></div>
+    <div class="lw-body"><nav class="lw-nav"></nav><div class="lw-main"></div></div>
+    <div class="lw-foot"><button data-a="reset">Reset to default</button><span style="flex:1"></span><button data-a="cancel">Cancel</button><button class="lw-ok" data-a="ok">OK</button></div></div>`;
+  (document.fullscreenElement || document.body).appendChild(ov);
+  const box = ov.querySelector('.lw-box'), nav = ov.querySelector('.lw-nav'), main = ov.querySelector('.lw-main');
+  let tab = 'candles', pop = null, popKey = null;
+
+  const closePop = () => { if(pop){ pop.remove(); pop = null; popKey = null; } main.querySelectorAll('.lw-sw.open').forEach(b=>b.classList.remove('open')); };
+  const draw = () => {
+    nav.innerHTML = Object.keys(LW_TABS).map(k=>`<button data-tab="${k}" class="${k===tab?'on':''}">${LW_TABS[k].title}</button>`).join('');
+    const T = LW_TABS[tab];
+    main.innerHTML = `<div class="lw-sec">${T.title}</div>` + T.rows.map(r=>`<div class="lw-row">${r.vis ? `<input type="checkbox" data-vis="${r.vis}" ${LW_VIS[r.vis]?'checked':''} aria-label="${r.t}">` : '<span class="lw-nochk"></span>'}<span class="lw-lbl">${r.t}</span>${r.keys.map(k=>`<button class="lw-sw" data-k="${k}" style="--c:${lwC(k)}" aria-label="${r.t} colour"></button>`).join('')}</div>`).join('') + (T.note ? `<div class="lw-note">${T.note}</div>` : '');
+  };
+  const onKey = e => { if(e.key==='Escape'){ e.stopPropagation(); pop ? closePop() : close(false); } };
+  const close = ok => {
+    closePop();
+    if(ok) lwSaveStyle();
+    else { const o = JSON.parse(snap); LW_COL = o.c; LW_ALPHA = o.a; LW_VIS = o.v; lwApplyColors(); }   // Cancel undoes the live preview
+    document.removeEventListener('keydown', onKey, true); ov.remove();
+  };
+  document.addEventListener('keydown', onKey, true);
+
+  const openPop = sw => {
+    const k = sw.dataset.k; popKey = k; sw.classList.add('open');
+    const rows = [LW_GRAY, LW_VIVID, null, ...[.85,.65,.45,.25,-.25,-.5].map(t=>LW_VIVID.map(c=>lwMix(c,t)))];
+    const op = Math.round((LW_ALPHA[k]==null?1:LW_ALPHA[k])*100);
+    pop = document.createElement('div'); pop.className = 'lw-pop';
+    pop.innerHTML = rows.map(r=> r ? `<div class="lw-pr">${r.map(c=>`<i data-c="${c}" style="background:${c}"></i>`).join('')}</div>` : '<div class="lw-gap"></div>').join('')
+      + `<div class="lw-custom"><button type="button" data-plus aria-label="Custom colour">+</button><input type="color" class="lw-hid" value="${LW_COL[k]}"></div>
+         <div class="lw-opl">Opacity</div><div class="lw-opr"><input type="range" min="0" max="100" value="${op}"><b>${op}%</b></div>`;
+    box.appendChild(pop);
+    const br = sw.getBoundingClientRect(), bx = box.getBoundingClientRect();
+    let left = Math.max(8, Math.min(br.left-bx.left, bx.width-pop.offsetWidth-8)), top = br.bottom-bx.top+6;
+    pop.style.left = left+'px'; pop.style.top = top+'px';
+    const pr = pop.getBoundingClientRect();
+    if(pr.bottom > innerHeight-8) pop.style.top = Math.max(8, top-(pr.bottom-innerHeight+8))+'px';
+    const sel = () => pop.querySelectorAll('i').forEach(i=>i.classList.toggle('sel', i.dataset.c.toLowerCase()===LW_COL[k].toLowerCase()));
+    const upd = () => { sw.style.setProperty('--c', lwC(k)); sel(); lwApplyColors(); };
+    sel();
+    pop.addEventListener('click', e=>{
+      const i = e.target.closest('i'); if(i){ LW_COL[k] = i.dataset.c; pop.querySelector('.lw-hid').value = i.dataset.c; upd(); }
+      if(e.target.closest('[data-plus]')) pop.querySelector('.lw-hid').click();
+    });
+    pop.querySelector('.lw-hid').addEventListener('input', e=>{ LW_COL[k] = e.target.value; upd(); });
+    const rg = pop.querySelector('input[type=range]'), lb = pop.querySelector('.lw-opr b');
+    rg.addEventListener('input', ()=>{ LW_ALPHA[k] = rg.value/100; lb.textContent = rg.value+'%'; upd(); });
+  };
+
+  ov.addEventListener('click', e=>{
+    const t = e.target;
+    if(t === ov){ close(false); return; }
+    const a = t.closest('[data-a]');
+    if(a){
+      const v = a.dataset.a;
+      if(v==='ok') close(true); else if(v==='cancel') close(false);
+      else if(v==='reset'){ LW_COL = Object.assign({}, LW_DEF); LW_ALPHA = {}; LW_VIS = Object.assign({}, LW_VIS_DEF); closePop(); lwApplyColors(); draw(); }
+      return;
+    }
+    const tb = t.closest('[data-tab]'); if(tb){ tab = tb.dataset.tab; closePop(); draw(); return; }
+    const sw = t.closest('.lw-sw'); if(sw){ const same = popKey === sw.dataset.k; closePop(); if(!same) openPop(sw); return; }
+    if(pop && !t.closest('.lw-pop')) closePop();
+  });
+  ov.addEventListener('change', e=>{ const c = e.target.closest('[data-vis]'); if(c){ LW_VIS[c.dataset.vis] = c.checked; lwApplyColors(); } });
+  draw();
+}
+
+function lwInit(){
+  if(LWC.main) return true;
+  const host = document.getElementById('lwMain');
+  if(typeof LightweightCharts === 'undefined'){
+    if(host && !host.dataset.err){ host.dataset.err = 1; host.innerHTML = '<div style="padding:14px;color:var(--text-dim);font-family:var(--mono);font-size:12.5px;">Chart library failed to load (cdn.jsdelivr.net). Check your connection and reload.</div>'; }
+    return false;
+  }
+  const L = LightweightCharts;
+  const mk = id => L.createChart(document.getElementById(id), {
+    autoSize:true,
+    layout:{background:{type:'solid',color:'#0A0D14'}, attributionLogo:false, textColor:'#525A70', fontFamily:'"JetBrains Mono", monospace', fontSize:12},
+    grid:{vertLines:{color:'rgba(255,255,255,0.035)'}, horzLines:{color:'#161B29'}},
+    rightPriceScale:{borderColor:'#161B29', minimumWidth:80},
+    timeScale:{borderColor:'#161B29', timeVisible:true, secondsVisible:false, rightOffset:6},
+    crosshair:{mode:L.CrosshairMode.Normal}
+  });
+  const main = mk('lwMain'), rsi = mk('lwRsi'), stoch = mk('lwStoch');
+  const ln = (ch, color, w=1, style=0) => ch.addLineSeries({color, lineWidth:w, lineStyle:style, lastValueVisible:false, priceLineVisible:false, crosshairMarkerVisible:false});
+  LWC.main = main; LWC.rsi = rsi; LWC.stoch = stoch;
+  LWC.candle = main.addCandlestickSeries(lwCandleOpts());
+  LWC.vol = main.addHistogramSeries({priceFormat:{type:'volume'}, priceScaleId:'', lastValueVisible:false, priceLineVisible:false});
+  LWC.vol.priceScale().applyOptions({scaleMargins:{top:0.82, bottom:0}});
+  LWC.sma = ln(main,lwC('sma'),2); LWC.emaF = ln(main,lwC('emaF'),1); LWC.emaS = ln(main,lwC('emaS'),1);
+  LWC.bbU = ln(main,lwC('bb')); LWC.bbM = ln(main,lwC('bb'),1,2); LWC.bbL = ln(main,lwC('bb'));
+  LWC.rsiS = rsi.addLineSeries({color:lwC('rsi'), lineWidth:2, priceLineVisible:false});
+  LWC.rsiM = ln(rsi,lwC('rsiM'),1);
+  [70,30].forEach(p=>LWC.rsiS.createPriceLine({price:p, color:'#525A70', lineWidth:1, lineStyle:2, axisLabelVisible:true, title:''}));
+  rsi.priceScale('right').applyOptions({scaleMargins:{top:0.08,bottom:0.08}});
+  LWC.stK = stoch.addLineSeries({color:lwC('stK'), lineWidth:2, priceLineVisible:false});
+  LWC.stD = ln(stoch,lwC('stD'),1);
+  [80,20].forEach(p=>LWC.stK.createPriceLine({price:p, color:'#525A70', lineWidth:1, lineStyle:2, axisLabelVisible:true, title:''}));
+  stoch.priceScale('right').applyOptions({scaleMargins:{top:0.08,bottom:0.08}});
+
+  // keep all three panes on the same time range
+  const charts = [main, rsi, stoch];
+  charts.forEach(c=>c.timeScale().subscribeVisibleLogicalRangeChange(r=>{
+    if(lwLock || !r) return;
+    lwLock = true;
+    charts.forEach(o=>{ if(o!==c) o.timeScale().setVisibleLogicalRange(r); });
+    lwLock = false;
+    if(c===main && r.from < 10) lwLoadOlder();
+  }));
+  main.subscribeCrosshairMove(p=>{
+    const all = LWC.all || [];
+    const c = (p && p.time !== undefined && LWC.byT) ? LWC.byT.get(p.time) : null;
+    lwLegend(c || all[all.length-1]);
+  });
+  main.subscribeClick(p=>{
+    if(!lwHl || !p.point) return;
+    const px = LWC.candle.coordinateToPrice(p.point.y);
+    if(px == null) return;
+    (lwLines[selected] = lwLines[selected] || []).push(px);
+    lwSaveLines(); lwDrawLines();
+  });
+  return true;
+}
+
+function lwSaveLines(){ try{ localStorage.setItem('signaldesk_hlines', JSON.stringify(lwLines)); }catch(e){} }
+function lwDrawLines(){
+  if(!LWC.candle) return;
+  lwHandles.forEach(h=>{ try{ LWC.candle.removePriceLine(h); }catch(e){} });
+  lwHandles = (lwLines[selected]||[]).map(p=>LWC.candle.createPriceLine({price:p, color:'#E8B94D', lineWidth:1, lineStyle:2, axisLabelVisible:true, title:''}));
+}
+
+function lwFlags(){
+  if(!LWC.main) return;
+  const ef = scanConfig.emaFast||7, es = scanConfig.emaSlow||30;
+  document.getElementById('lwEmaLbl').textContent = `EMA ${ef}/${es}`;
+  LWC.sma.applyOptions({visible:lwChk('lwSma')});
+  LWC.emaF.applyOptions({visible:lwChk('lwEma')}); LWC.emaS.applyOptions({visible:lwChk('lwEma')});
+  [LWC.bbU,LWC.bbM,LWC.bbL].forEach(s=>s.applyOptions({visible:lwChk('lwBb')}));
+  LWC.vol.applyOptions({visible:lwChk('lwVol')});
+}
+
+function lwLegend(c){
+  const el = document.getElementById('lwLegend'); if(!el) return;
+  if(!c){ el.innerHTML = ''; return; }
+  const all = LWC.all || [], i = all.indexOf(c);
+  const prev = i > 0 ? all[i-1].c : c.o;
+  const chg = prev ? (c.c-prev)/prev*100 : 0, col = chg>=0 ? 'var(--gain)' : 'var(--loss)';
+  el.innerHTML = `<span><b>${instDisp(selected)}</b> ${BAR_LABEL[currentBar]||currentBar}</span>
+    <span>O <b>${fmtPx(c.o)}</b></span><span>H <b>${fmtPx(c.h)}</b></span><span>L <b>${fmtPx(c.l)}</b></span>
+    <span>C <b style="color:${col}">${fmtPx(c.c)}</b></span>
+    <span style="color:${col}">${chg>=0?'+':''}${chg.toFixed(2)}%</span>
+    <span>Vol <b>${(c.vol||0).toLocaleString(undefined,{maximumFractionDigits:0})}</b></span>`;
+}
+
+function lwSignals(all){
+  const mk = [];
+  if(lwChk('lwSig') && all.length > 40){
+    const cl = all.map(c=>c.c), hi = all.map(c=>c.h), vo = all.map(c=>c.vol||0);
+    const f = scanConfig.emaFast||7, s = scanConfig.emaSlow||30;
+    const ef = calcEMA(cl,f), es = calcEMA(cl,s), vma = calcSMA(vo,20);
+    for(let i=1;i<all.length;i++){
+      const t = lwT(all[i]);
+      if(ef[i]!=null && es[i]!=null && ef[i-1]!=null && es[i-1]!=null){
+        if(ef[i-1] <= es[i-1] && ef[i] > es[i]) mk.push({time:t, position:'belowBar', color:lwC('sigUp'), shape:'arrowUp', text:lwChk('lwSigTxt')?`EMA${f}×${s}`:''});
+        else if(ef[i-1] >= es[i-1] && ef[i] < es[i]) mk.push({time:t, position:'aboveBar', color:lwC('sigDn'), shape:'arrowDown', text:lwChk('lwSigTxt')?`EMA${f}×${s}`:''});
+      }
+      const hh = trailingMax(hi, i-1, 20);
+      if(hh!=null && vma[i]!=null && cl[i] > hh && vo[i] > 1.5*vma[i]) mk.push({time:t, position:'belowBar', color:lwC('sigB'), shape:'circle', text:lwChk('lwSigTxt')?'B':''});
+    }
+  }
+  LWC.candle.setMarkers(mk);
+}
+
+function lwDigits(p){ return p>=1000 ? 2 : p>=1 ? 4 : p>=0.01 ? 6 : 8; }
 
 function drawChart(){
-  const canvas = document.getElementById('chartCanvas');
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.getBoundingClientRect();
-  canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  const W = rect.width, H = rect.height;
-  ctx.clearRect(0,0,W,H);
-  if(candles.length === 0) return;
-
-  const {padL, padR, padT, plotW, plotH, n, cw} = chartMetrics(rect);
-
-  let allVals = [];
-  candles.forEach(c=>{ allVals.push(c.h, c.l); });
-  let min = Math.min(...allVals), max = Math.max(...allVals);
-  const pad = (max-min)*0.08 || max*0.01 || 1;
-  min -= pad; max += pad;
-  const yOf = v => padT + plotH - ((v-min)/(max-min))*plotH;
-
-  // fine grid (TradingView-style subtle grid)
-  ctx.strokeStyle = 'rgba(255,255,255,0.035)'; ctx.lineWidth = 1;
-  for(let i=1;i<8;i++){
-    const x = padL + plotW*i/8;
-    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT+plotH); ctx.stroke();
+  if(!lwInit() || candles.length === 0) return;
+  const key = selected+'|'+currentBar;
+  if(key !== lwKey){ lwKey = key; lwOlder = []; lwDone = false; lwFresh = true; }
+  const all = lwAll(); LWC.all = all;
+  LWC.byT = new Map(all.map(c=>[lwT(c), c]));
+  const d = lwDigits(all[all.length-1].c);
+  const pf = {type:'price', precision:d, minMove:Math.pow(10,-d)};
+  [LWC.candle,LWC.sma,LWC.emaF,LWC.emaS,LWC.bbU,LWC.bbM,LWC.bbL].forEach(s=>s.applyOptions({priceFormat:pf}));
+  LWC.candle.setData(all.map(c=>({time:lwT(c), open:c.o, high:c.h, low:c.l, close:c.c})));
+  LWC.vol.setData(all.map(c=>({time:lwT(c), value:c.vol||0, color:lwRgba(c.c>=c.o?LW_COL.bodyUp:LW_COL.bodyDn,0.35)})));
+  const cl = all.map(c=>c.c);
+  LWC.sma.setData(lwPts(all, calcSMA(cl,20)));
+  LWC.emaF.setData(lwPts(all, calcEMA(cl, scanConfig.emaFast||7)));
+  LWC.emaS.setData(lwPts(all, calcEMA(cl, scanConfig.emaSlow||30)));
+  const mid = calcSMA(cl,20), up = [], lo = [];
+  for(let i=0;i<cl.length;i++){
+    if(mid[i]==null){ up.push(null); lo.push(null); continue; }
+    let v = 0; for(let j=i-19;j<=i;j++) v += (cl[j]-mid[i])**2;
+    const sd = Math.sqrt(v/20); up.push(mid[i]+2*sd); lo.push(mid[i]-2*sd);
   }
-
-  ctx.strokeStyle = '#161B29'; ctx.font = '12px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#525A70';
-  const gridN = 4;
-  for(let i=0;i<=gridN;i++){
-    const v = min + (max-min)*i/gridN;
-    const y = yOf(v);
-    ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(W-padR,y); ctx.stroke();
-    ctx.fillText(fmtPx(v), W-padR+7, y+3);
+  LWC.bbU.setData(lwPts(all,up)); LWC.bbM.setData(lwPts(all,mid)); LWC.bbL.setData(lwPts(all,lo));
+  lwFlags(); lwSignals(all); lwDrawLines();
+  if(lwFresh){
+    const n = all.length;
+    LWC.main.timeScale().setVisibleLogicalRange({from:Math.max(0,n-120), to:n+6});
+    lwFresh = false;
   }
-
-  // candles
-  candles.forEach((c,i)=>{
-    const x = padL + i*cw + cw/2;
-    const up = c.c >= c.o;
-    const col = up ? '#3FDB8F' : '#E8B94D';
-    ctx.strokeStyle = col; ctx.fillStyle = col;
-    if(hoverIndex === i){
-      ctx.save(); ctx.fillStyle = 'rgba(232,185,77,0.08)';
-      ctx.fillRect(padL + i*cw, padT, cw, plotH);
-      ctx.restore();
-      ctx.strokeStyle = col; ctx.fillStyle = col;
-    }
-    ctx.beginPath(); ctx.moveTo(x, yOf(c.h)); ctx.lineTo(x, yOf(c.l)); ctx.stroke();
-    const bodyW = Math.max(cw*0.55, 1.5);
-    const yO = yOf(c.o), yC = yOf(c.c);
-    ctx.fillRect(x-bodyW/2, Math.min(yO,yC), bodyW, Math.max(Math.abs(yC-yO),1));
-  });
-
-  // current price dashed line + tag
-  const last = getQuote(selected) ? getQuote(selected).last : candles[candles.length-1].c;
-  const yLast = yOf(last);
-  ctx.setLineDash([4,4]); ctx.strokeStyle = '#E8B94D'; ctx.beginPath();
-  ctx.moveTo(padL, yLast); ctx.lineTo(W-padR, yLast); ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = '#E8B94D'; ctx.fillRect(W-padR, yLast-8, 52, 16);
-  ctx.fillStyle = '#0B0E14'; ctx.font = 'bold 12px "JetBrains Mono", monospace';
-  ctx.fillText(fmtPx(last), W-padR+5, yLast+3.5);
-
-  // crosshair
-  if(hoverIndex != null && candles[hoverIndex]){
-    const c = candles[hoverIndex];
-    const x = padL + hoverIndex*cw + cw/2;
-    const y = yOf(c.c);
-    ctx.setLineDash([3,3]); ctx.strokeStyle = 'rgba(237,238,242,0.35)';
-    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT+plotH); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W-padR, y); ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  // x labels (first/last time)
-  ctx.fillStyle = '#525A70'; ctx.font = '11.5px "JetBrains Mono", monospace';
-  const fmtT = t => new Date(t).toLocaleString('th-TH',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
-  ctx.fillText(fmtT(candles[0].t), padL, H-6);
-  const lastLabel = fmtT(candles[candles.length-1].t);
-  ctx.fillText(lastLabel, W-padR-70, H-6);
+  lwLegend(all[all.length-1]);
 }
 
 function drawRSIChart(){
-  const canvas = document.getElementById('rsiCanvas');
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.getBoundingClientRect();
-  canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  const W = rect.width, H = rect.height;
-  ctx.clearRect(0,0,W,H);
+  if(!lwInit()) return;
   if(candles.length < 15){ lastRSI = null; return; }
-
-  const closes = candles.map(c=>c.c);
-  const rsis = calcRSI(closes, 14);
-  const rsiMA = calcSMA(rsis, 14);
-  lastRSI = rsis[rsis.length-1];
-  const lastRSIMA = rsiMA[rsiMA.length-1];
-
-  const padL = 8, padR = 58, padT = 10, padB = 6;
-  const plotW = W - padL - padR, plotH = H - padT - padB;
-  const yOf = v => padT + plotH - (v/100)*plotH;
-
-  ctx.fillStyle = 'rgba(239,95,102,0.06)';
-  ctx.fillRect(padL, yOf(100), plotW, yOf(70)-yOf(100));
-  ctx.fillStyle = 'rgba(63,219,143,0.06)';
-  ctx.fillRect(padL, yOf(30), plotW, yOf(0)-yOf(30));
-
-  ctx.strokeStyle = '#161B29'; ctx.setLineDash([2,3]);
-  ctx.beginPath(); ctx.moveTo(padL, yOf(50)); ctx.lineTo(W-padR, yOf(50)); ctx.stroke();
-
-  ctx.strokeStyle = 'rgba(237,238,242,0.55)'; ctx.setLineDash([1,3]); ctx.lineWidth = 1;
-  [70,30].forEach(v=>{
-    ctx.beginPath(); ctx.moveTo(padL, yOf(v)); ctx.lineTo(W-padR, yOf(v)); ctx.stroke();
-  });
-  ctx.setLineDash([]);
-  ctx.fillStyle = '#525A70'; ctx.font = '11.5px "JetBrains Mono", monospace';
-  ctx.fillText('70', W-padR+7, yOf(70)+3);
-  ctx.fillText('30', W-padR+7, yOf(30)+3);
-
-  const n = candles.length;
-  const cw = plotW / n;
-  ctx.strokeStyle = '#2454D6'; ctx.lineWidth = 1.6; ctx.beginPath();
-  let started = false;
-  rsis.forEach((v,i)=>{
-    if(v==null) return;
-    const x = padL + i*cw + cw/2;
-    const y = yOf(v);
-    if(!started){ ctx.moveTo(x,y); started = true; } else ctx.lineTo(x,y);
-  });
-  ctx.stroke();
-
-  // MA of RSI — same idea as TradingView's built-in RSI moving-average line
-  ctx.strokeStyle = '#E8B94D'; ctx.lineWidth = 1.4; ctx.beginPath();
-  started = false;
-  rsiMA.forEach((v,i)=>{
-    if(v==null) return;
-    const x = padL + i*cw + cw/2;
-    const y = yOf(v);
-    if(!started){ ctx.moveTo(x,y); started = true; } else ctx.lineTo(x,y);
-  });
-  ctx.stroke();
-
-  if(hoverIndex != null && rsis[hoverIndex]!=null){
-    const x = padL + hoverIndex*cw + cw/2;
-    const y = yOf(rsis[hoverIndex]);
-    ctx.setLineDash([3,3]); ctx.strokeStyle = 'rgba(237,238,242,0.35)';
-    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT+plotH); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#2454D6'; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fill();
-    if(rsiMA[hoverIndex]!=null){
-      const yMa = yOf(rsiMA[hoverIndex]);
-      ctx.fillStyle = '#E8B94D'; ctx.beginPath(); ctx.arc(x, yMa, 3, 0, Math.PI*2); ctx.fill();
-    }
-  }
-
-  if(lastRSI!=null){
-    const y = yOf(lastRSI);
-    ctx.fillStyle = '#2454D6'; ctx.fillRect(W-padR, y-8, 52, 16);
-    ctx.fillStyle = '#EDEEF2'; ctx.font = 'bold 11.5px "JetBrains Mono", monospace';
-    ctx.fillText(lastRSI.toFixed(1), W-padR+5, y+3.5);
-  }
-  if(lastRSIMA!=null){
-    const y = yOf(lastRSIMA);
-    ctx.fillStyle = '#E8B94D'; ctx.fillRect(W-padR, y-8, 52, 16);
-    ctx.fillStyle = '#0B0E14'; ctx.font = 'bold 11.5px "JetBrains Mono", monospace';
-    ctx.fillText(lastRSIMA.toFixed(1), W-padR+5, y+3.5);
-  }
+  // same inputs as the alert/scan logic (current candle set), so the number in the header matches
+  lastRSI = calcRSI(candles.map(c=>c.c), 14).slice(-1)[0];
+  const all = LWC.all || lwAll();
+  const r = calcRSI(all.map(c=>c.c), 14), m = calcSMA(r, 14);
+  LWC.rsiS.setData(lwPts(all, r)); LWC.rsiM.setData(lwPts(all, m));
 }
 
 function drawStochChart(){
-  const canvas = document.getElementById('stochCanvas');
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.getBoundingClientRect();
-  canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  const W = rect.width, H = rect.height;
-  ctx.clearRect(0,0,W,H);
+  if(!lwInit()) return;
   if(candles.length < 15){ lastStochK = null; lastStochD = null; return; }
-
-  const highs = candles.map(c=>c.h);
-  const lows = candles.map(c=>c.l);
-  const closes = candles.map(c=>c.c);
-  const { k, d } = calcStochastic(highs, lows, closes, 9, 3, 3); // Stoch(9,3,3)
-  lastStochK = k[k.length-1];
-  lastStochD = d[d.length-1];
-
-  const padL = 8, padR = 58, padT = 10, padB = 6;
-  const plotW = W - padL - padR, plotH = H - padT - padB;
-  const yOf = v => padT + plotH - (v/100)*plotH;
-
-  ctx.fillStyle = 'rgba(239,95,102,0.06)';
-  ctx.fillRect(padL, yOf(100), plotW, yOf(80)-yOf(100));
-  ctx.fillStyle = 'rgba(63,219,143,0.06)';
-  ctx.fillRect(padL, yOf(20), plotW, yOf(0)-yOf(20));
-
-  ctx.strokeStyle = '#161B29'; ctx.setLineDash([2,3]);
-  ctx.beginPath(); ctx.moveTo(padL, yOf(50)); ctx.lineTo(W-padR, yOf(50)); ctx.stroke();
-
-  ctx.strokeStyle = 'rgba(237,238,242,0.55)'; ctx.setLineDash([1,3]); ctx.lineWidth = 1;
-  [80,20].forEach(v=>{
-    ctx.beginPath(); ctx.moveTo(padL, yOf(v)); ctx.lineTo(W-padR, yOf(v)); ctx.stroke();
-  });
-  ctx.setLineDash([]);
-  ctx.fillStyle = '#525A70'; ctx.font = '11.5px "JetBrains Mono", monospace';
-  ctx.fillText('80', W-padR+7, yOf(80)+3);
-  ctx.fillText('20', W-padR+7, yOf(20)+3);
-
-  const n = candles.length;
-  const cw = plotW / n;
-  // %K
-  ctx.strokeStyle = '#2454D6'; ctx.lineWidth = 1.6; ctx.beginPath();
-  let started = false;
-  k.forEach((v,i)=>{
-    if(v==null) return;
-    const x = padL + i*cw + cw/2;
-    const y = yOf(v);
-    if(!started){ ctx.moveTo(x,y); started = true; } else ctx.lineTo(x,y);
-  });
-  ctx.stroke();
-
-  // %D
-  ctx.strokeStyle = '#E8B94D'; ctx.lineWidth = 1.4; ctx.beginPath();
-  started = false;
-  d.forEach((v,i)=>{
-    if(v==null) return;
-    const x = padL + i*cw + cw/2;
-    const y = yOf(v);
-    if(!started){ ctx.moveTo(x,y); started = true; } else ctx.lineTo(x,y);
-  });
-  ctx.stroke();
-
-  if(hoverIndex != null && k[hoverIndex]!=null){
-    const x = padL + hoverIndex*cw + cw/2;
-    const y = yOf(k[hoverIndex]);
-    ctx.setLineDash([3,3]); ctx.strokeStyle = 'rgba(237,238,242,0.35)';
-    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT+plotH); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#2454D6'; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fill();
-    if(d[hoverIndex]!=null){
-      const yD = yOf(d[hoverIndex]);
-      ctx.fillStyle = '#E8B94D'; ctx.beginPath(); ctx.arc(x, yD, 3, 0, Math.PI*2); ctx.fill();
-    }
-  }
-
-  if(lastStochK!=null){
-    const y = yOf(lastStochK);
-    ctx.fillStyle = '#2454D6'; ctx.fillRect(W-padR, y-8, 52, 16);
-    ctx.fillStyle = '#EDEEF2'; ctx.font = 'bold 11.5px "JetBrains Mono", monospace';
-    ctx.fillText(lastStochK.toFixed(1), W-padR+5, y+3.5);
-  }
-  if(lastStochD!=null){
-    const y = yOf(lastStochD);
-    ctx.fillStyle = '#E8B94D'; ctx.fillRect(W-padR, y-8, 52, 16);
-    ctx.fillStyle = '#0B0E14'; ctx.font = 'bold 11.5px "JetBrains Mono", monospace';
-    ctx.fillText(lastStochD.toFixed(1), W-padR+5, y+3.5);
-  }
+  const q = calcStochastic(candles.map(c=>c.h), candles.map(c=>c.l), candles.map(c=>c.c), 9, 3, 3); // Stoch(9,3,3)
+  lastStochK = q.k[q.k.length-1]; lastStochD = q.d[q.d.length-1];
+  const all = LWC.all || lwAll();
+  const s = calcStochastic(all.map(c=>c.h), all.map(c=>c.l), all.map(c=>c.c), 9, 3, 3);
+  LWC.stK.setData(lwPts(all, s.k)); LWC.stD.setData(lwPts(all, s.d));
 }
 
-// ---------- crosshair interaction ----------
-function attachCrosshair(){
-  const canvas = document.getElementById('chartCanvas');
-  const tip = document.getElementById('chartTooltip');
-  canvas.addEventListener('mousemove', (e)=>{
-    if(!candles.length) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const {padL, n, cw} = chartMetrics(rect);
-    let idx = Math.floor((x - padL) / cw);
-    idx = Math.max(0, Math.min(n-1, idx));
-    hoverIndex = idx;
+// scrolled to the left edge → pull older candles from OKX history
+async function lwLoadOlder(){
+  if(lwBusy || lwDone || !LWC.all || !LWC.all.length) return;
+  lwBusy = true; const key = lwKey, before = LWC.all.length;
+  try{
+    const json = await okxFetchJson(`https://www.okx.com/api/v5/market/history-candles?instId=${selected}&bar=${toOkxBar(currentBar)}&after=${LWC.all[0].t}&limit=100`);
+    if(key !== lwKey || json.code !== "0") return;
+    const arr = json.data.map(x=>({t:parseInt(x[0]), o:parseFloat(x[1]), h:parseFloat(x[2]), l:parseFloat(x[3]), c:parseFloat(x[4]), vol:parseFloat(x[5])})).reverse();
+    if(!arr.length){ lwDone = true; return; }
+    const r = LWC.main.timeScale().getVisibleLogicalRange();
+    lwOlder = arr.concat(lwOlder.filter(c=>c.t > arr[arr.length-1].t));
     drawChart(); drawRSIChart(); drawStochChart();
-    const c = candles[idx];
-    const chg = c.o ? ((c.c-c.o)/c.o*100) : 0;
-    tip.style.display = 'block';
-    const left = Math.min(rect.width-165, Math.max(0, x+14));
-    tip.style.left = left + 'px';
-    tip.style.top = '8px';
-    tip.innerHTML = `<b>${new Date(c.t).toLocaleString('th-TH',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</b><br>
-      O <b>${fmtPx(c.o)}</b>&nbsp; H <b>${fmtPx(c.h)}</b><br>
-      L <b>${fmtPx(c.l)}</b>&nbsp; C <b style="color:${chg>=0?'var(--gain)':'var(--loss)'}">${fmtPx(c.c)}</b> <span style="color:${chg>=0?'var(--gain)':'var(--loss)'}">${chg>=0?'+':''}${chg.toFixed(2)}%</span>`;
+    const added = lwAll().length - before;
+    if(r && added > 0) LWC.main.timeScale().setVisibleLogicalRange({from:r.from+added, to:r.to+added});
+  }catch(e){ /* keep what we have */ }
+  finally{ lwBusy = false; }
+}
+
+// ---------- OKX WebSocket (real-time ticks, like TradingView) ----------
+const OKX_WS_URLS = ['wss://ws.okx.com:8443/ws/v5/public','wss://wsaws.okx.com:8443/ws/v5/public'];
+let okxWs = null, okxWsOpen = false, okxWsSubs = new Set(), okxWsTry = 0, okxWsTs = {}, wsRenderT = null;
+let dailyOpen = {};   // today's open per coin, so "Today %" can move with every tick
+
+function wsWanted(){ const w = new Set(watchlist); w.add(selected); return [...w].filter(isSwapInst).slice(0,90); }
+function wsSend(o){ if(okxWs && okxWs.readyState === 1) okxWs.send(JSON.stringify(o)); }
+function wsMark(){ const dot = document.getElementById('connDot'); if(dot) setConn(!dot.classList.contains('off')); }
+function wsSync(){
+  if(!okxWsOpen) return;
+  const want = new Set(wsWanted());
+  const add = [...want].filter(i=>!okxWsSubs.has(i)), del = [...okxWsSubs].filter(i=>!want.has(i));
+  if(add.length){ wsSend({op:'subscribe', args:add.map(i=>({channel:'tickers', instId:i}))}); add.forEach(i=>okxWsSubs.add(i)); }
+  if(del.length){ wsSend({op:'unsubscribe', args:del.map(i=>({channel:'tickers', instId:i}))}); del.forEach(i=>okxWsSubs.delete(i)); }
+}
+function wsConnect(){
+  if(okxWs && okxWs.readyState <= 1) return;
+  let ws;
+  try{ ws = new WebSocket(OKX_WS_URLS[okxWsTry % OKX_WS_URLS.length]); }catch(e){ okxWsTry++; setTimeout(wsConnect, 5000); return; }
+  okxWs = ws;
+  ws.onopen = () => { okxWsOpen = true; okxWsSubs = new Set(); wsSync(); wsMark(); };
+  ws.onmessage = ev => {
+    if(ev.data === 'pong') return;
+    let m; try{ m = JSON.parse(ev.data); }catch(e){ return; }
+    if(m.data && m.arg && m.arg.channel === 'tickers') m.data.forEach(wsTick);
+  };
+  const lost = () => {
+    if(okxWs !== ws) return;
+    okxWs = null; okxWsOpen = false; okxWsSubs = new Set(); wsMark();
+    okxWsTry++; setTimeout(wsConnect, Math.min(30000, 1000*Math.pow(2, Math.min(okxWsTry,5))));   // REST polling keeps running meanwhile
+  };
+  ws.onclose = lost; ws.onerror = lost;
+}
+function wsTick(t){
+  const inst = t.instId, last = parseFloat(t.last);
+  if(!inst || !isFinite(last)) return;
+  const q = {last, open24h:parseFloat(t.open24h), high24h:parseFloat(t.high24h), low24h:parseFloat(t.low24h), vol24h:parseFloat(t.volCcy24h)};
+  if(!isSwapInst(inst)) return;
+  futuresTickerData[inst] = q;
+  okxWsTs[inst] = Date.now();
+  const o = dailyOpen[inst];
+  if(o && dailyChangeData[inst]) dailyChangeData[inst].today = last/o - 1;
+  if(!wsRenderT) wsRenderT = setTimeout(wsPaint, 150);
+}
+// update numbers in place (no DOM rebuild, so clicks on rows are never lost)
+function wsPaint(){
+  wsRenderT = null;
+  document.querySelectorAll('#watchlist .coin-row').forEach(row=>{
+    const inst = row.dataset.inst, d = getQuote(inst); if(!d) return;
+    const px = row.querySelector('.px'); if(px) px.textContent = fmtPx(d.last);
+    const dc = dailyChangeData[inst], chg = row.querySelectorAll('.chg');
+    if(chg[1] && dc && dc.today != null){ const v = dc.today*100; chg[1].textContent = (v>=0?'+':'')+v.toFixed(2)+'%'; chg[1].className = 'chg '+(v>=0?'up':'down'); }
   });
-  canvas.addEventListener('mouseleave', ()=>{
-    hoverIndex = null; tip.style.display='none'; drawChart(); drawRSIChart(); drawStochChart();
-  });
+  renderHero(); lwLiveTick();
+}
+setInterval(()=>{ if(okxWsOpen) try{ okxWs.send('ping'); }catch(e){} }, 20000);   // OKX drops idle sockets after 30s
+// Fallback while the WebSocket is not connected (blocked network, etc.): poll the selected contract's
+// single-ticker endpoint every 2s instead of waiting for the 5s all-contracts poll. Paused in background tabs.
+let fastBusy = false;
+setInterval(async ()=>{
+  if(okxWsOpen || fastBusy || document.hidden || !isSwapInst(selected)) return;
+  fastBusy = true;
+  try{
+    const j = await okxFetchJson(`https://www.okx.com/api/v5/market/ticker?instId=${selected}`);
+    if(j.code === '0' && j.data && j.data[0]) wsTick(j.data[0]);
+  }catch(e){}
+  finally{ fastBusy = false; }
+}, 2000);
+// ---------- end OKX WebSocket ----------
+
+// move the forming candle with the latest ticker price between the 30s candle reloads
+function lwLiveTick(){
+  try{
+    if(!LWC.candle || !candles.length || lwKey !== selected+'|'+currentBar) return;
+    const q = getQuote(selected); if(!q || !isFinite(q.last)) return;
+    const l = candles[candles.length-1];
+    LWC.candle.update({time:lwT(l), open:l.o, high:Math.max(l.h,q.last), low:Math.min(l.l,q.last), close:q.last});
+  }catch(e){}
+}
+
+// ---------- fullscreen ----------
+function lwSetFull(on){
+  const p = document.getElementById('chartPanel'), b = document.getElementById('lwFs');
+  p.classList.toggle('lw-full', on);
+  document.body.style.overflow = on ? 'hidden' : '';
+  b.textContent = on ? 'Exit fullscreen' : 'Fullscreen';
+  if(on && p.requestFullscreen) p.requestFullscreen().catch(()=>{});          // real fullscreen where supported
+  if(!on && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+}
+
+// ---------- chart toolbar ----------
+function attachCrosshair(){
+  lwInit();
+  document.getElementById('lwCol').addEventListener('click', lwOpenSettings);
+  const panel = document.getElementById('chartPanel');
+  document.getElementById('lwFs').addEventListener('click', ()=>lwSetFull(!panel.classList.contains('lw-full')));
+  document.addEventListener('fullscreenchange', ()=>{ if(!document.fullscreenElement && panel.classList.contains('lw-full')) lwSetFull(false); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && panel.classList.contains('lw-full')) lwSetFull(false); });
+  ['lwSma','lwEma','lwBb','lwVol'].forEach(id=>document.getElementById(id).addEventListener('change', lwFlags));
+  ['lwSig','lwSigTxt'].forEach(id=>document.getElementById(id).addEventListener('change', ()=>{ if(LWC.all) lwSignals(LWC.all); }));
+  const hl = document.getElementById('lwHl');
+  hl.addEventListener('click', ()=>{ lwHl = !lwHl; hl.classList.toggle('active', lwHl); });
+  document.getElementById('lwClr').addEventListener('click', ()=>{ lwLines[selected] = []; lwSaveLines(); lwDrawLines(); });
 }
 
 // ---------- scan ----------
@@ -1941,11 +2146,9 @@ async function addScanResultsToWatchlist(results){
   recentlyAdded = new Set();
   let changed = false;
   for(const r of results){
-    const spotInst = instLabel(r.inst) + '-USDT';
-    // prefer the spot pair, but if OKX has no spot market for this coin, track the futures instrument itself
-    const instToAdd = tickerData[spotInst] ? spotInst : r.inst;
+    const instToAdd = r.inst;   // perpetual contract
     recentlyAdded.add(instToAdd);
-    if(!watchlist.includes(instToAdd) && !watchlist.includes(spotInst) && !watchlist.includes(r.inst)){
+    if(!watchlist.includes(instToAdd)){
       watchlist.push(instToAdd);
       changed = true;
     }
@@ -2122,7 +2325,8 @@ async function addCoin(){
   const input = document.getElementById('addInput');
   let v = input.value.trim().toUpperCase();
   if(!v) return;
-  if(!v.includes('-')) v = v + '-USDT';
+  v = toSwap(v);
+  if(Object.keys(futuresTickerData).length && !futuresTickerData[v]){ toast(`No USDT-M perpetual found for ${instLabel(v)}`); return; }
   if(!watchlist.includes(v)){
     watchlist.push(v);
     await saveWatchlist();
@@ -2457,34 +2661,17 @@ async function syncCloud(force){
   }
 }
 
-const ruleApplies = (r, inst)=> !r.inst || r.inst === inst;   // r.inst '' / missing = all coins
-function coinOpts(cur){
-  const list = Array.from(new Set(watchlist));
-  if(cur && !list.includes(cur)) list.push(cur);   // keep a rule's coin even if it left the watchlist
-  return `<option value="" ${!cur?'selected':''}>All</option>` +
-    list.map(i=>`<option value="${i}" ${i===cur?'selected':''}>${instLabel(i)}</option>`).join('');
-}
-let wlRuleCoinSig = '';
-function syncWlRuleCoins(){   // refresh the coin dropdowns only when the watchlist actually changed
-  const sig = watchlist.join(',');
-  if(sig === wlRuleCoinSig) return;
-  wlRuleCoinSig = sig;
-  try{ renderWlAlertUI(); }catch(e){}
-}
-
 function renderWlAlertUI(){
-  wlRuleCoinSig = watchlist.join(',');
   document.getElementById('wlAlertEnabled').checked = !!wlAlert.enabled;
   const sel = 'background:var(--panel-2); border:1px solid var(--border); color:var(--text); padding:6px 8px; border-radius:7px; font-family:var(--mono); font-size:13px;';
   const bars = ['5m','15m','1H','4H','1D','1W'];
   document.getElementById('wlAlertRules').innerHTML = wlAlert.rules.map((r,i)=>`
     <div style="display:flex; align-items:center; gap:5px; min-width:0;" data-i="${i}">
-      <select data-f="inst" title="Coin this rule applies to" style="${sel} width:84px; flex-shrink:0; min-width:0;">${coinOpts(r.inst)}</select>
       <span style="font-family:var(--mono); font-size:12.5px; color:var(--text-dim);">RSI</span>
       <select data-f="bar" style="${sel} min-width:0;">${bars.map(b=>`<option value="${b}" ${b===r.bar?'selected':''}>${BAR_LABEL[b]||b}</option>`).join('')}</select>
-      <select data-f="dir" title="≥ above / ≤ below" style="${sel} flex:1; min-width:0;">
-        <option value="above" ${r.dir==='above'?'selected':''}>≥</option>
-        <option value="below" ${r.dir==='below'?'selected':''}>≤</option>
+      <select data-f="dir" style="${sel} flex:1; min-width:0;">
+        <option value="above" ${r.dir==='above'?'selected':''}>≥ (reaches / above)</option>
+        <option value="below" ${r.dir==='below'?'selected':''}>≤ (reaches / below)</option>
       </select>
       <input data-f="value" type="number" step="any" min="0" max="100" value="${r.value}" style="width:52px; flex-shrink:0; ${sel}">
       <span data-rmrule="${i}" title="Remove rule" style="flex-shrink:0; cursor:pointer; color:var(--text-dim); font-size:14px; line-height:1; padding:6px 7px; border:1px solid var(--border); border-radius:7px;">✕</span>
@@ -2538,13 +2725,9 @@ async function checkWlAlerts(){
     const insts = Array.from(new Set(watchlist));
     const hits = [];
     // fetch each (coin, timeframe) once, in small batches to stay friendly to the OKX proxy routes
-    const jobSet = new Set();
+    const bars = Array.from(new Set(wlAlert.rules.map(r=>r.bar)));
     const jobs = [];
-    wlAlert.rules.forEach(r => insts.forEach(inst => {
-      if(!ruleApplies(r, inst)) return;
-      const k = inst+'|'+r.bar;
-      if(!jobSet.has(k)){ jobSet.add(k); jobs.push({inst, bar:r.bar}); }
-    }));
+    insts.forEach(inst => bars.forEach(bar => jobs.push({inst, bar})));
     const rsiMap = {};
     for(let k=0; k<jobs.length; k+=4){
       await Promise.all(jobs.slice(k,k+4).map(async ({inst,bar})=>{
@@ -2559,7 +2742,6 @@ async function checkWlAlerts(){
     wlAlert.rules.forEach((r,i)=>{
       wlLive[i] = {};
       insts.forEach(inst=>{
-        if(!ruleApplies(r, inst)) return;
         const v = rsiMap[inst+'|'+r.bar];
         if(v == null) return;
         wlLive[i][inst] = v;
@@ -2600,7 +2782,7 @@ document.getElementById('wlAlertEnabled').addEventListener('change', async e=>{
 });
 document.getElementById('wlAlertAddBtn').addEventListener('click', async ()=>{
   const last = wlAlert.rules[wlAlert.rules.length-1] || {bar:'1H', dir:'above', value:70};
-  wlAlert.rules.push({ inst: (typeof selected!=='undefined' && watchlist.includes(selected)) ? selected : '', bar:last.bar, dir: last.dir==='above'?'below':'above', value: last.dir==='above'?30:70 });
+  wlAlert.rules.push({ bar:last.bar, dir: last.dir==='above'?'below':'above', value: last.dir==='above'?30:70 });
   await saveWlAlert();
   renderWlAlertUI();
 });
@@ -2637,7 +2819,7 @@ async function initApp(){
   await loadWlAlert();
   await loadWlCloud();
   renderWlAlertUI();
-  document.getElementById('chartSym').textContent = selected;
+  document.getElementById('chartSym').textContent = instDisp(selected);
   renderWatchlist(); syncScanUI(); renderScanResults();
   document.getElementById('clearWatchlistBtn').addEventListener('click', async ()=>{
     if(watchlist.length===0) return;
@@ -2653,7 +2835,8 @@ async function initApp(){
   await loadCandles();
   refreshDailyChanges();
   setInterval(fetchTickers, 5000);
-  setInterval(async ()=>{ await fetchFuturesTickers(); renderWatchlist(); if(isSwapInst(selected)) renderHero(); }, 15000);
+  wsConnect(); setInterval(wsSync, 2000);   // follows watchlist / selected-coin changes
+  setInterval(async ()=>{ await fetchFuturesTickers(); renderWatchlist(); if(isSwapInst(selected)){ renderHero(); lwLiveTick(); } }, 15000);
   setInterval(loadCandles, 30000);
   setInterval(refreshDailyChanges, 60000);
   setInterval(checkWlAlerts, WL_CHECK_MS);
